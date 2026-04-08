@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personal Journal System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>📓 PERSONAL JOURNAL SYSTEM</h1>
+</header>
+
+<section class="card">
+
+    <h2>Write Your Journal</h2>
+
+    <label>Date:</label>
+    <input type="date" id="date">
+
+    <label>Title:</label>
+    <input type="text" id="title" placeholder="Enter journal title">
+
+    <label>Content:</label>
+    <textarea id="content" placeholder="Write your thoughts here..."></textarea>
+
+    <div class="buttons">
+        <button onclick="addEntry()">Add</button>
+        <button onclick="deleteEntry()">Delete</button>
+        <button onclick="clearFields()">Clear</button>
+    </div>
+
+</section>
+
+<section class="card">
+
+    <h2>Journal Entries</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Title</th>
+                <th>Content</th>
+            </tr>
+        </thead>
+        <tbody id="journalTable">
+        </tbody>
+    </table>
+
+</section>
+
+</div>
+
+<script>
+function addEntry() {
+    let date = document.getElementById("date").value;
+    let title = document.getElementById("title").value;
+    let content = document.getElementById("content").value;
+
+    if (date === "" || title === "" || content === "") {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let table = document.getElementById("journalTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerText = date;
+    row.insertCell(1).innerText = title;
+    row.insertCell(2).innerText = content;
+
+    clearFields();
+}
+
+function deleteEntry() {
+    let table = document.getElementById("journalTable");
+    if (table.rows.length > 0) {
+        table.deleteRow(table.rows.length - 1);
+    } else {
+        alert("No entries to delete!");
+    }
+}
+
+function clearFields() {
+    document.getElementById("date").value = "";
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+}
+</script>
+
+</body>
+</html>
